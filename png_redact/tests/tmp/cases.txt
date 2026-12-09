@@ -1,0 +1,13 @@
+# bad, bad, good, bad, good, good, bad, good interleaving
+fail /workspace/png_redact/tests/fixtures/seq_bad1.png /workspace/png_redact/tests/tmp/s1.png
+fail /workspace/png_redact/tests/fixtures/seq_bad2.png /workspace/png_redact/tests/tmp/s2.png
+ok   /workspace/png_redact/tests/fixtures/seq_good1.png /workspace/png_redact/tests/tmp/s3.png RECT 1 1 4 4
+fail /workspace/png_redact/tests/fixtures/seq_bad3.png /workspace/png_redact/tests/tmp/s4.png
+ok   /workspace/png_redact/tests/fixtures/seq_good2.png /workspace/png_redact/tests/tmp/s5.png RECT 0 0 3 3
+ok   /workspace/png_redact/tests/fixtures/seq_good3.png /workspace/png_redact/tests/tmp/s6.png
+fail /workspace/png_redact/tests/fixtures/seq_bad4.png /workspace/png_redact/tests/tmp/s7.png
+ok   /workspace/png_redact/tests/fixtures/seq_good1.png /workspace/png_redact/tests/tmp/s8.png
+failat 16 /workspace/png_redact/tests/fixtures/seq_good2.png /workspace/png_redact/tests/tmp/s9.png
+failat 100 /workspace/png_redact/tests/fixtures/seq_good2.png /workspace/png_redact/tests/tmp/s10.png
+failat 872 /workspace/png_redact/tests/fixtures/seq_good2.png /workspace/png_redact/tests/tmp/s11.png
+ok   /workspace/png_redact/tests/fixtures/seq_good3.png /workspace/png_redact/tests/tmp/s12.png RECT 2 2 5 5

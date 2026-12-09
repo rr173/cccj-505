@@ -1,0 +1,4 @@
+fail tests/fixtures/trunc_20.png tests/tmp/c1.png
+failat 100 tests/fixtures/rgba.png tests/tmp/c2.png
+fail tests/fixtures/bad_crc.png tests/tmp/c3.png
+ok tests/fixtures/rgba.png tests/tmp/c4.png RECT 1 1 2 2

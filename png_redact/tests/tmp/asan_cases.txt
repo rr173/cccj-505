@@ -1,0 +1,37 @@
+ok /workspace/png_redact/tests/fixtures/asan_rgba.png /workspace/png_redact/tests/tmp/asan_rgba.png RECT 1 1 4 4
+ok /workspace/png_redact/tests/fixtures/asan_adam7.png /workspace/png_redact/tests/tmp/asan_adam7.png RECT 0 0 8 8
+ok /workspace/png_redact/tests/fixtures/asan_paltrns.png /workspace/png_redact/tests/tmp/asan_paltrns.png RECT 2 2 5 5
+ok /workspace/png_redact/tests/fixtures/asan_pal1_p.png /workspace/png_redact/tests/tmp/asan_asan_pal1_p.png RECT 1 1 6 6
+ok /workspace/png_redact/tests/fixtures/asan_pal1_i.png /workspace/png_redact/tests/tmp/asan_asan_pal1_i.png RECT 1 1 6 6
+ok /workspace/png_redact/tests/fixtures/asan_pal2_p.png /workspace/png_redact/tests/tmp/asan_asan_pal2_p.png RECT 1 1 6 6
+ok /workspace/png_redact/tests/fixtures/asan_pal2_i.png /workspace/png_redact/tests/tmp/asan_asan_pal2_i.png RECT 1 1 6 6
+ok /workspace/png_redact/tests/fixtures/asan_pal4_p.png /workspace/png_redact/tests/tmp/asan_asan_pal4_p.png RECT 1 1 6 6
+ok /workspace/png_redact/tests/fixtures/asan_pal4_i.png /workspace/png_redact/tests/tmp/asan_asan_pal4_i.png RECT 1 1 6 6
+fail /workspace/png_redact/tests/fixtures/m_badsig.png /workspace/png_redact/tests/tmp/asan_m_badsig.png
+fail /workspace/png_redact/tests/fixtures/m_empty.png /workspace/png_redact/tests/tmp/asan_m_empty.png
+fail /workspace/png_redact/tests/fixtures/m_trunc_8.png /workspace/png_redact/tests/tmp/asan_m_trunc_8.png
+fail /workspace/png_redact/tests/fixtures/m_trunc_12.png /workspace/png_redact/tests/tmp/asan_m_trunc_12.png
+fail /workspace/png_redact/tests/fixtures/m_trunc_1949.png /workspace/png_redact/tests/tmp/asan_m_trunc_1949.png
+fail /workspace/png_redact/tests/fixtures/m_trunc_3897.png /workspace/png_redact/tests/tmp/asan_m_trunc_3897.png
+fail /workspace/png_redact/tests/fixtures/m_crc.png /workspace/png_redact/tests/tmp/asan_m_crc.png
+fail /workspace/png_redact/tests/fixtures/m_trailing.png /workspace/png_redact/tests/tmp/asan_m_trailing.png
+fail /workspace/png_redact/tests/fixtures/m_badidat.png /workspace/png_redact/tests/tmp/asan_m_badidat.png
+fail /workspace/png_redact/tests/fixtures/m_idattrunc.png /workspace/png_redact/tests/tmp/asan_m_idattrunc.png
+fail /workspace/png_redact/tests/fixtures/m_zlibshort.png /workspace/png_redact/tests/tmp/asan_m_zlibshort.png
+fail /workspace/png_redact/tests/fixtures/m_zlibover.png /workspace/png_redact/tests/tmp/asan_m_zlibover.png
+fail /workspace/png_redact/tests/fixtures/m_adler.png /workspace/png_redact/tests/tmp/asan_m_adler.png
+fail /workspace/png_redact/tests/fixtures/m_noiend.png /workspace/png_redact/tests/tmp/asan_m_noiend.png
+fail /workspace/png_redact/tests/fixtures/m_2iend.png /workspace/png_redact/tests/tmp/asan_m_2iend.png
+fail /workspace/png_redact/tests/fixtures/m_junkiend.png /workspace/png_redact/tests/tmp/asan_m_junkiend.png
+fail /workspace/png_redact/tests/fixtures/m_gray.png /workspace/png_redact/tests/tmp/asan_m_gray.png
+fail /workspace/png_redact/tests/fixtures/m_rgb.png /workspace/png_redact/tests/tmp/asan_m_rgb.png
+fail /workspace/png_redact/tests/fixtures/m_rgba16.png /workspace/png_redact/tests/tmp/asan_m_rgba16.png
+fail /workspace/png_redact/tests/fixtures/m_grayalpha.png /workspace/png_redact/tests/tmp/asan_m_grayalpha.png
+fail /workspace/png_redact/tests/fixtures/m_toowide.png /workspace/png_redact/tests/tmp/asan_m_toowide.png
+fail /workspace/png_redact/tests/fixtures/m_critical.png /workspace/png_redact/tests/tmp/asan_m_critical.png
+fail /workspace/png_redact/tests/fixtures/m_actl.png /workspace/png_redact/tests/tmp/asan_m_actl.png
+fail /workspace/png_redact/tests/fixtures/m_adamtrunc.png /workspace/png_redact/tests/tmp/asan_m_adamtrunc.png
+failat 16 /workspace/png_redact/tests/fixtures/asan_rgba.png /workspace/png_redact/tests/tmp/asan_failat_16.png
+failat 100 /workspace/png_redact/tests/fixtures/asan_rgba.png /workspace/png_redact/tests/tmp/asan_failat_100.png
+failat 3897 /workspace/png_redact/tests/fixtures/asan_rgba.png /workspace/png_redact/tests/tmp/asan_failat_3897.png
+ok /workspace/png_redact/tests/fixtures/asan_rgba.png /workspace/png_redact/tests/tmp/asan_final.png RECT 0 0 2 2
