@@ -17,6 +17,51 @@ pixels that depend on it, and queries independent of bad frames are
 delivered normally.  A fully healthy record yields complete colors under
 exactly the same composition rules.
 
+## Clip export
+
+`export_clip(apng_bytes, first, last)` carves the 1-based, both-inclusive
+frame range `[first, last]` out of an APNG recording and returns a new,
+self-contained APNG (as bytes) — no frame directory is needed:
+
+* the clip plays the selected frames **exactly once** on the recording's
+  unchanged canvas;
+* every exported frame shows the same composed image and declares the
+  same delay as the corresponding recording frame, and every frame of the
+  range is kept — including frames whose image is unchanged but which
+  occupy their own playback time;
+* the first exported frame is a full-canvas image of the composed canvas
+  at the range start, so the clip is correct even when the range opens on
+  a small partial frame that depends on earlier frames, or on a temporary
+  (`PREVIOUS`-disposed) overlay whose removal later reveals the base;
+* later frames are encoded as minimal deltas (an `OVER` frame whose
+  untouched pixels are transparent no-ops, or a `SOURCE` frame over the
+  changed bounding box when a pixel becomes transparent), which keeps
+  sparse local-update recordings small: a 1024×1024 recording whose 49
+  selected frames are a full opaque pseudo-random base plus 48 single
+  32×32-region changes exports to well under 8 MiB, even when the changed
+  regions jump between opposite corners of the canvas.
+
+The whole recording is verified before any clip is delivered — every
+chunk CRC, the declared frame count versus the actual frames, the
+animation sequence numbers, and every frame's compressed data, **including
+frames after the selected range**.  Any defect raises
+`RecordingFormatError`; an out-of-range request raises `ClipRangeError`.
+No state is kept between calls, so after a failure the next valid
+recording exports normally in the same process.
+
+Supported recordings: non-interlaced RGBA8 APNGs whose default image
+takes part in the animation, with pixel alpha limited to 0 or 255, blend
+ops `SOURCE`/`OVER` and dispose ops `NONE`/`BACKGROUND`/`PREVIOUS`.
+
+From the command line:
+
+```
+apng_replay.py RECORD.apng --export FIRST LAST [--output OUT.apng]
+```
+
+(`--output` defaults to standard output; the frame directory argument is
+not needed in this mode.)
+
 ## Scope
 
 * linear RGBA8 only (8-bit RGBA, composed directly in linear space, no
@@ -115,5 +160,6 @@ effective rectangle); unservable queries yield
 ## Tests
 
 ```
-python3 tests/test_replay.py
+python3 tests/test_replay.py   # replay queries
+python3 tests/test_export.py   # clip export
 ```
